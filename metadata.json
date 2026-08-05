@@ -1,0 +1,11 @@
+{
+  "model": "google/gemma-3-4b-it",
+  "parameter_size": "0B",
+  "framework": "LangGraph-style multi-agent pipeline",
+  "runtime": "local Python rule engine",
+  "policy_version": "EC_POLICY_V2",
+  "uses_external_api": false,
+  "input_cases": 50,
+  "output_schema": "README.md section 6",
+  "agent_model_compliance": "No LLM was called; all agents are deterministic code, so the effective model parameter size is 0B <= 10B."
+}

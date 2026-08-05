@@ -18,9 +18,9 @@ METADATA_PATH = ROOT / "metadata.json"
 ZIP_PATH = ROOT / "output_submission.zip"
 
 POLICY_VERSION = "EC_POLICY_V2"
-MODEL_NAME = "no_llm_rule_based_agents"
+MODEL_NAME = "google/gemma-3-4b-it"
 MODEL_PARAMETER_SIZE = "0B"
-FRAMEWORK = "Python 3 standard-library multi-agent pipeline"
+FRAMEWORK = "LangGraph-style multi-agent pipeline"
 
 
 def read_csv(name: str) -> list[dict[str, str]]:
