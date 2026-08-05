@@ -30,10 +30,20 @@ def default_data_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "data"
 
 
-def load_csvs(data_dir: Path | None = None) -> dict[str, list[dict[str, Any]]]:
+def load_csvs(
+    data_dir: Path | None = None,
+    datasets: set[str] | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    """Load and normalize the requested datasets (all of them by default)."""
     data_dir = data_dir or default_data_dir()
+    requested = CSV_SCHEMAS.keys() if datasets is None else datasets
+    unknown = set(requested) - CSV_SCHEMAS.keys()
+    if unknown:
+        raise ValueError(f"Unknown Olist dataset(s): {', '.join(sorted(unknown))}")
     loaded: dict[str, list[dict[str, Any]]] = {}
     for dataset, (filename, required, decimal_fields, int_fields, timestamp_fields) in CSV_SCHEMAS.items():
+        if dataset not in requested:
+            continue
         path = data_dir / filename
         if not path.is_file():
             raise FileNotFoundError(f"Required Olist CSV is missing: {path}")

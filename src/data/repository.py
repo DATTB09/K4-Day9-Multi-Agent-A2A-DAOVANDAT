@@ -8,7 +8,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from src.data.loader import load_csvs
+from src.data.loader import CSV_SCHEMAS, load_csvs
 from src.data.normalizers import round_business
 
 
@@ -25,7 +25,9 @@ def _unique_in_order(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any
 
 class OlistRepository:
     def __init__(self, data_dir: Path | None = None) -> None:
-        self.data = load_csvs(data_dir)
+        # Geolocation is not used by any repository query.  Avoid eagerly
+        # normalizing its million-plus rows when starting the case pipeline.
+        self.data = load_csvs(data_dir, datasets=set(CSV_SCHEMAS) - {"geolocation"})
         self.orders_by_id = {row["order_id"]: row for row in self.data["orders"]}
         self.customers_by_id = {row["customer_id"]: row for row in self.data["customers"]}
         self.products_by_id = {row["product_id"]: row for row in self.data["products"]}

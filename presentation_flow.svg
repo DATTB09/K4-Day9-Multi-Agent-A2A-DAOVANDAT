@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<style>text{font-family:Arial,sans-serif;fill:#0b2545}.box{fill:#e8eef5;stroke:#2e74b5;stroke-width:3}.agent{fill:#f4f6f9;stroke:#1f4d78;stroke-width:2}.out{fill:#e6f4ea;stroke:#137333;stroke-width:3}.arrow{stroke:#2e74b5;stroke-width:3;marker-end:url(#a)}.note{font-size:22px}.title{font-size:34px;font-weight:bold}.label{font-size:24px;font-weight:bold}</style><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2e74b5"/></marker></defs>
+<text x="800" y="55" text-anchor="middle" class="title">Luồng deterministic: Input → Fact → Policy → Output</text>
+<rect x="55" y="135" width="220" height="100" rx="14" class="box"/><text x="165" y="178" text-anchor="middle" class="label">Input case</text><text x="165" y="210" text-anchor="middle" class="note">EC_001...EC_050</text>
+<rect x="365" y="135" width="220" height="100" rx="14" class="box"/><text x="475" y="178" text-anchor="middle" class="label">Coordinator</text><text x="475" y="210" text-anchor="middle" class="note">validate input</text>
+<line x1="275" y1="185" x2="365" y2="185" class="arrow"/>
+<rect x="700" y="85" width="250" height="80" rx="12" class="agent"/><text x="825" y="132" text-anchor="middle" class="label">Customer Agent</text>
+<rect x="700" y="200" width="250" height="80" rx="12" class="agent"/><text x="825" y="247" text-anchor="middle" class="label">Order/Product Agent</text>
+<rect x="700" y="315" width="250" height="80" rx="12" class="agent"/><text x="825" y="362" text-anchor="middle" class="label">Payment Agent</text>
+<rect x="700" y="430" width="250" height="80" rx="12" class="agent"/><text x="825" y="477" text-anchor="middle" class="label">Delivery Agent</text>
+<line x1="585" y1="185" x2="700" y2="125" class="arrow"/><line x1="585" y1="185" x2="700" y2="240" class="arrow"/><line x1="585" y1="185" x2="700" y2="355" class="arrow"/><line x1="585" y1="185" x2="700" y2="470" class="arrow"/>
+<rect x="1050" y="220" width="250" height="100" rx="14" class="box"/><text x="1175" y="260" text-anchor="middle" class="label">Structured handoff</text><text x="1175" y="292" text-anchor="middle" class="note">facts + evidence</text>
+<line x1="950" y1="125" x2="1050" y2="270" class="arrow"/><line x1="950" y1="240" x2="1050" y2="270" class="arrow"/><line x1="950" y1="355" x2="1050" y2="270" class="arrow"/><line x1="950" y1="470" x2="1050" y2="270" class="arrow"/>
+<rect x="1050" y="410" width="250" height="100" rx="14" class="box"/><text x="1175" y="450" text-anchor="middle" class="label">Policy Engine</text><text x="1175" y="482" text-anchor="middle" class="note">EC_POLICY_V2</text><line x1="1175" y1="320" x2="1175" y2="410" class="arrow"/>
+<rect x="1050" y="600" width="250" height="100" rx="14" class="box"/><text x="1175" y="640" text-anchor="middle" class="label">Output Builder</text><text x="1175" y="672" text-anchor="middle" class="note">11 fields</text><line x1="1175" y1="510" x2="1175" y2="600" class="arrow"/>
+<rect x="1050" y="760" width="250" height="80" rx="14" class="out"/><text x="1175" y="808" text-anchor="middle" class="label">Verifier → Output JSON</text><line x1="1175" y1="700" x2="1175" y2="760" class="arrow"/>
+<text x="60" y="830" class="note">LLM qwen2.5:7b: advisory only (plan / summary / warnings), không quyết định output.</text></svg>
