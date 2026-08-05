@@ -1,0 +1,20 @@
+{
+  "cohort": "K4",
+  "repository": "K4-Day9-Multi-Agent-A2A-DAOVANDAT",
+  "policy_version": "EC_POLICY_V2",
+  "model": {
+    "provider": "ollama",
+    "name": "qwen2.5:7b",
+    "family": "Qwen2.5-7B-Instruct",
+    "parameter_size": "7B",
+    "temperature": 0
+  },
+  "framework": "custom-python",
+  "runtime": {
+    "python_version": "3.12.13"
+  },
+  "tools": [
+    "Ollama local HTTP API",
+    "Python standard library (urllib)"
+  ]
+}

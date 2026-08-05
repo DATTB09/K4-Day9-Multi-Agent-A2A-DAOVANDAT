@@ -1,0 +1,1 @@
+"""Structured, deterministic domain handoffs."""
