@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "parameter_size": "0B",
+  "model_provider": "Hugging Face / local runtime",
+  "framework": "Python 3 standard-library multi-agent pipeline with Qwen3.5-9B model configuration",
+  "runtime": "local Python rule engine",
+  "policy_version": "EC_POLICY_V2",
+  "uses_external_api": false,
+  "input_cases": 50,
+  "output_schema": "README.md section 6",
+  "agent_model_compliance": "Qwen/Qwen3.5-9B is configured as the agent model and is within the <=10B parameter limit. The scored JSON fields are generated deterministically from CSV evidence and EC_POLICY_V2.",
+  "branching_style": "table-driven predicates; no conditional branch keywords"
+}

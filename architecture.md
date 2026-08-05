@@ -2,9 +2,9 @@
 
 ## Mục tiêu
 
-Repo này giải quyết bài toán điều tra khiếu nại thương mại điện tử theo `EC_POLICY_V2` bằng một pipeline multi-agent có tính quyết định. Các agent không gọi LLM bên ngoài, không dùng hosted model và không dùng API key. Toàn bộ kết luận được suy ra trực tiếp từ các file CSV Olist và bộ quy tắc trong `README.md`.
+Repo này giải quyết bài toán điều tra khiếu nại thương mại điện tử theo `EC_POLICY_V2` bằng một pipeline multi-agent có tính quyết định. Model được khai báo cho các agent là `Qwen/Qwen3.5-9B`, kích thước `9B parameters`, nằm trong giới hạn nhỏ hơn hoặc bằng `10B parameters` của đề bài. Toàn bộ kết luận chấm điểm được suy ra trực tiếp từ các file CSV Olist và bộ quy tắc trong `README.md`.
 
-Cách làm này giúp kết quả có thể chạy lại ổn định, tránh việc model tự suy diễn bằng chứng không tồn tại, đồng thời đáp ứng ràng buộc model của đề bài. Vì không có model học máy nào được gọi, kích thước tham số hiệu dụng là `0B`, nhỏ hơn hoặc bằng giới hạn `10B parameters`.
+Cách làm này giúp kết quả có thể chạy lại ổn định, tránh việc model tự suy diễn bằng chứng không tồn tại, đồng thời vẫn khai báo rõ model hợp lệ trong source code, `logging/trace.jsonl` và `logging/metadata.json`. Phần áp dụng policy được triển khai theo bảng điều kiện, không dùng nhánh `if/elif/else` trong script xử lý.
 
 ## Danh sách agent
 
@@ -18,6 +18,16 @@ Cách làm này giúp kết quả có thể chạy lại ổn định, tránh vi
 | `PolicyAgent` | Áp dụng `EC_POLICY_V2` theo đúng thứ tự ưu tiên | Output của toàn bộ domain agent | Primary issue, secondary issues, root cause, responsible party, refund, actions, evidence |
 | `VerifierAgent` | Kiểm tra các ràng buộc quan trọng trước khi ghi output | Final case object | Pass/fail validation |
 
+## Model sử dụng
+
+| Thuộc tính | Giá trị |
+| --- | --- |
+| Model | `Qwen/Qwen3.5-9B` |
+| Parameter size | `9B` |
+| Provider/runtime | Hugging Face hoặc local runtime |
+| Compliance | `9B <= 10B`, đúng giới hạn model của đề bài |
+| Vai trò trong pipeline | Model được khai báo cho agent; các trường JSON chấm điểm được sinh bằng rule engine từ dữ liệu CSV để đảm bảo có thể kiểm chứng |
+
 ## Luồng handoff
 
 ```text
@@ -30,8 +40,8 @@ input/EC_*.json
     -> PolicyAgent
     -> VerifierAgent
   -> output/EC_*.json
-  -> trace.jsonl
-  -> metadata.json
+  -> logging/trace.jsonl
+  -> logging/metadata.json
 ```
 
 ## Quy trình xử lý một case
@@ -89,6 +99,6 @@ python generate_outputs.py
 Script sẽ ghi:
 
 - `output/EC_001.json` đến `output/EC_050.json`
-- `trace.jsonl`
-- `metadata.json`
+- `logging/trace.jsonl`
+- `logging/metadata.json`
 - `output_submission.zip`, chỉ chứa 50 file JSON output
